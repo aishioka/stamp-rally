@@ -9,7 +9,7 @@ import { useState, useEffect } from 'react'; // Import useState and useEffect
 
 // Helper function to fetch rally data
 async function getRally(rallyId: string): Promise<Rally | null> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+  const baseUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000';
   const res = await fetch(`${baseUrl}/api/rally/${rallyId}`, { cache: 'no-store' });
   
   if (!res.ok) {
@@ -20,7 +20,7 @@ async function getRally(rallyId: string): Promise<Rally | null> {
 
 // Helper function to fetch user's collected stamps
 async function fetchUserStamps(userId: string, rallyId: string): Promise<string[]> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+  const baseUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000';
   const res = await fetch(`${baseUrl}/api/user/${userId}/stamps?rallyId=${rallyId}`, { cache: 'no-store' });
   if (!res.ok) {
     console.error(`Failed to fetch user stamps for user ${userId}, rally ${rallyId}`);
